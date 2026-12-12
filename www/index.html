@@ -1,11 +1,132 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donasi DANA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #0f0f13 0%, #1a1a2e 100%);
+    color: #eaeaea;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .card {
+    background: #17171f;
+    border: 1px solid #2a2a35;
+    border-radius: 16px;
+    padding: 36px 28px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: #38bdf8;
+    letter-spacing: 1px;
+  }
+  .sub {
+    font-size: 0.85rem;
+    color: #7a7a90;
+    margin-bottom: 28px;
+  }
+  .label {
+    font-size: 0.75rem;
+    color: #9a9aad;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #0f0f16;
+    border-radius: 10px;
+    border: 1px dashed #2a2a35;
+    word-break: break-all;
+  }
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+  }
+  .btn:hover { filter: brightness(1.15); }
+  .btn:active { transform: scale(0.97); }
+  .toast {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: #22c55e;
+    min-height: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .toast.show { opacity: 1; }
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+  <div class="card">
+    <div class="icon">💙</div>
+    <h1>Donasi DANA</h1>
+    <p class="sub">Terima kasih atas dukunganmu</p>
+
+    <div class="label">Nomor DANA</div>
+    <div class="number" id="nomor">01326348665</div>
+
+    <button class="btn" onclick="copyNomor()">📋 Salin Nomor</button>
+    <div class="toast" id="toast">Nomor berhasil disalin ✅</div>
+  </div>
+
+<script>
+function copyNomor() {
+  const nomor = document.getElementById("nomor").textContent.trim();
+  const toast = document.getElementById("toast");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(nomor).then(showToast).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+
+  function fallbackCopy() {
+    const ta = document.createElement("textarea");
+    ta.value = nomor;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(); }
+    catch(e) { alert("Gagal salin. Nomor: " + nomor); }
+    document.body.removeChild(ta);
+  }
+
+  function showToast() {
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2000);
+  }
+}
+</script>
 </body>
 </html>

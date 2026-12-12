@@ -1,6 +1,8 @@
 {
-  "appName": "Web App",
-  "packageName": "com.example.webapp",
-  "orientation": "auto",
-  "permissions": ["internet", "network_state"]
+  "appName": "wkwkw",
+  "packageName": "com.web2apk.wkwkwfehd",
+  "orientation": "portrait",
+  "permissions": [
+    "video"
+  ]
 }
